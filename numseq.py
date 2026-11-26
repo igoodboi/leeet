@@ -94,7 +94,7 @@ def col(n, terms, start):
     # start; if n % 2 = 0 divide by 2 if n % 2 != 0  times 3 and add n          do it for terms times
     ans = [start, start * 3 + n]
     for i in range(terms - 2):
-        if n % 2 == 0:
+        if ans[-1] % 2 == 0:
             coal = ans[-1] // 2
         else:
             coal = ans[-1] * 3 + n
@@ -104,6 +104,8 @@ def col(n, terms, start):
 
 
 def is_prime(x):
+    if x < 2:
+        return False
     for i in range(2, x):
         if x % i == 0:
             return False
@@ -116,7 +118,7 @@ def doasum(seq):
     for x in seq:
         if x % 2 == 0:
             htam += x
-        elif is_prime(x):
+        elif is_prime(abs(x)):
             htam += x
     return htam
 
