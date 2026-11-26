@@ -106,7 +106,8 @@ def col(n, terms, start):
 def is_prime(x):
     if x < 2:
         return False
-    for i in range(2, x):
+    import math
+    for i in range(2, math.isqrt(x)+1):
         if x % i == 0:
             return False
     return True
